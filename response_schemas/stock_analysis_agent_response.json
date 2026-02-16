@@ -1,0 +1,58 @@
+{
+  "agent_name": "Stock Analysis Agent",
+  "agent_id": "6993424e25423df058acde8d",
+  "description": "Researches real-time stock price movements for configured watchlist, compiles daily analysis report with key metrics (open, close, high, low, % change, volume), and sends formatted summary via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_date": "string",
+    "portfolio_summary": {
+      "total_stocks": "number",
+      "overall_sentiment": "string",
+      "top_gainer": "string",
+      "top_loser": "string"
+    },
+    "stocks": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "current_price": "number",
+        "open_price": "number",
+        "close_price": "number",
+        "day_high": "number",
+        "day_low": "number",
+        "percent_change": "number",
+        "volume": "string",
+        "analysis_notes": "string"
+      }
+    ],
+    "market_commentary": "string",
+    "email_status": "string"
+  },
+  "example_response": {
+    "report_date": "Date of the analysis report",
+    "portfolio_summary": {
+      "total_stocks": 0,
+      "overall_sentiment": "Overall market sentiment (Bullish/Bearish/Neutral)",
+      "top_gainer": "Ticker of the top gaining stock",
+      "top_loser": "Ticker of the top losing stock"
+    },
+    "stocks": [
+      {
+        "ticker": "Stock ticker symbol",
+        "company_name": "Company name",
+        "current_price": 0,
+        "open_price": 0,
+        "close_price": 0,
+        "day_high": 0,
+        "day_low": 0,
+        "percent_change": 0,
+        "volume": "Trading volume formatted with commas",
+        "analysis_notes": "Brief analysis or notable news"
+      }
+    ],
+    "market_commentary": "Overall market commentary and outlook",
+    "email_status": "Status of email delivery (sent/failed)"
+  }
+}

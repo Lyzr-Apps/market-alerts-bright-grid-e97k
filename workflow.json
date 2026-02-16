@@ -1,0 +1,124 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input / Scheduler Trigger",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "stock_analysis_agent",
+        "type": "Agent",
+        "label": "Stock Analysis Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Analysis Report & Email",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "stock_analysis_agent"
+      },
+      {
+        "source": "stock_analysis_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6993424e25423df058acde8d",
+      "name": "Stock Analysis Agent",
+      "description": "Researches real-time stock price movements for configured watchlist, compiles daily analysis report with key metrics (open, close, high, low, % change, volume), and sends formatted summary via Gmail.",
+      "agent_role": "Expert stock market analyst and portfolio reporter",
+      "agent_goal": "Research real-time stock price movements for the user's configured watchlist, compile a comprehensive daily analysis report with key metrics (open price, close price, high, low, percentage change, volume), and send the formatted summary report via Gmail to the configured recipient email.",
+      "provider_id": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "tool_source": "composio",
+          "persist_auth": true,
+          "server_id": "",
+          "provider_uuid": ""
+        }
+      ],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "StockAnalysisResponse",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "report_date": { "type": "string", "description": "Date of the analysis report" },
+              "portfolio_summary": {
+                "type": "object",
+                "properties": {
+                  "total_stocks": { "type": "number", "description": "Number of stocks analyzed" },
+                  "overall_sentiment": { "type": "string", "description": "Overall market sentiment (Bullish/Bearish/Neutral)" },
+                  "top_gainer": { "type": "string", "description": "Ticker of the top gaining stock" },
+                  "top_loser": { "type": "string", "description": "Ticker of the top losing stock" }
+                },
+                "required": ["total_stocks", "overall_sentiment", "top_gainer", "top_loser"],
+                "additionalProperties": false
+              },
+              "stocks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ticker": { "type": "string", "description": "Stock ticker symbol" },
+                    "company_name": { "type": "string", "description": "Company name" },
+                    "current_price": { "type": "number", "description": "Current/latest price" },
+                    "open_price": { "type": "number", "description": "Opening price" },
+                    "close_price": { "type": "number", "description": "Previous close price" },
+                    "day_high": { "type": "number", "description": "Day highest price" },
+                    "day_low": { "type": "number", "description": "Day lowest price" },
+                    "percent_change": { "type": "number", "description": "Percentage change from previous close" },
+                    "volume": { "type": "string", "description": "Trading volume formatted with commas" },
+                    "analysis_notes": { "type": "string", "description": "Brief analysis or notable news" }
+                  },
+                  "required": ["ticker", "company_name", "current_price", "open_price", "close_price", "day_high", "day_low", "percent_change", "volume", "analysis_notes"],
+                  "additionalProperties": false
+                },
+                "description": "Array of individual stock analyses"
+              },
+              "market_commentary": { "type": "string", "description": "Overall market commentary and outlook" },
+              "email_status": { "type": "string", "description": "Status of email delivery (sent/failed)" }
+            },
+            "required": ["report_date", "portfolio_summary", "stocks", "market_commentary", "email_status"],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "69934255399dfadeac37784a",
+      "agent_id": "6993424e25423df058acde8d",
+      "agent_name": "Stock Analysis Agent",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "message": "Run the daily stock analysis for the configured watchlist and send the report via email.",
+      "is_active": true,
+      "next_run_time": "2026-02-17T07:00:00-05:00",
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  ]
+}

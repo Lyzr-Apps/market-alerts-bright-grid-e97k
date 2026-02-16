@@ -1,0 +1,58 @@
+{
+  "agent_name": "Stock Analysis Agent",
+  "agent_id": "6993424e25423df058acde8d",
+  "description": "Researches real-time stock price movements for configured watchlist, compiles daily analysis report with key metrics (open, close, high, low, % change, volume), and sends formatted summary via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_date": "string",
+    "portfolio_summary": {
+      "total_stocks": "number",
+      "overall_sentiment": "string",
+      "top_gainer": "string",
+      "top_loser": "string"
+    },
+    "stocks": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "current_price": "number",
+        "open_price": "number",
+        "close_price": "number",
+        "day_high": "number",
+        "day_low": "number",
+        "percent_change": "number",
+        "volume": "string",
+        "analysis_notes": "string"
+      }
+    ],
+    "market_commentary": "string",
+    "email_status": "string"
+  },
+  "example_response": {
+    "report_date": "2026-02-16",
+    "portfolio_summary": {
+      "total_stocks": 5,
+      "overall_sentiment": "Bullish",
+      "top_gainer": "AAPL",
+      "top_loser": "TSLA"
+    },
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "company_name": "Apple Inc.",
+        "current_price": 245.50,
+        "open_price": 243.20,
+        "close_price": 242.80,
+        "day_high": 246.10,
+        "day_low": 242.50,
+        "percent_change": 1.11,
+        "volume": "52,340,100",
+        "analysis_notes": "Strong momentum following positive earnings outlook."
+      }
+    ],
+    "market_commentary": "Markets showed broad-based strength with tech leading gains.",
+    "email_status": "sent"
+  }
+}
